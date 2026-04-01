@@ -1,0 +1,83 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI';
+  background: linear-gradient(135deg, #ff6a88, #ff99ac);
+  color: white;
+  text-align: center;
+}
+
+/* Card */
+.card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  margin: 15px;
+  border-radius: 20px;
+}
+
+/* Story Text */
+.story {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 20px 0;
+}
+
+/* Images */
+.gallery img {
+  width: 90%;
+  max-width: 300px;
+  margin: 10px 0;
+  border-radius: 15px;
+}
+
+/* Buttons */
+button {
+  padding: 12px 20px;
+  margin: 10px;
+  border: none;
+  font-size: 16px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.yes {
+  background: green;
+  color: white;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {box-shadow: 0 0 10px green;}
+  50% {box-shadow: 0 0 25px green;}
+  100% {box-shadow: 0 0 10px green;}
+}
+
+.no {
+  background: red;
+  color: white;
+}
+
+/* Final Message */
+#loveMessage {
+  display: none;
+  margin-top: 20px;
+}
+
+.final {
+  font-size: 18px;
+}
+
+/* Credit */
+.credit {
+  margin-top: 30px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* Confetti */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}

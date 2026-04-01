@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <div class="card">
+
+    <h1 class="fade">Hey Anjali ❤️</h1>
+
+    <!-- Emotional Story -->
+    <p class="story">
+      Shayad main perfect nahi hoon...  
+      Shayad main tumhe har baar samajh nahi paata...  
+      Lekin ek baat sach hai... 💖  
+      <br><br>
+      Jab bhi tum hasta ho... meri duniya ruk si jaati hai 😍  
+      Tumhari ek smile meri saari problems bhula deti hai...  
+      <br><br>
+      Mujhe nahi pata future kya hoga...  
+      Bas itna pata hai ki main har moment tumhare saath jeena chahta hoon ❤️  
+    </p>
+
+    <!-- Images -->
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e">
+      <img src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe">
+      <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330">
+    </div>
+
+    <p class="story">
+      Agar tum meri life me nahi hoti...  
+      to shayad main itna khush kabhi nahi hota 😔  
+      <br><br>
+      Isliye aaj himmat karke pooch raha hoon... 💌  
+    </p>
+
+    <!-- Buttons -->
+    <div class="buttons">
+      <button class="yes" onclick="acceptLove()">YES ❤️</button>
+      <button class="no" id="noBtn">NO 💔</button>
+    </div>
+
+    <!-- Final Message -->
+    <div id="loveMessage">
+      <h2 id="typing"></h2>
+      <p class="final">
+        Kya tum meri girlfriend banogi? 💍🥺  
+      </p>
+    </div>
+
+    <!-- Credit -->
+    <p class="credit">
+      Made with ❤️ by @webwithmona
+    </p>
+
+  </div>
+
+  <canvas id="confetti"></canvas>
+
+  <audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+  </audio>
+
+</div>
+
+<script>
+// YES click
+function acceptLove() {
+  document.getElementById("loveMessage").style.display = "block";
+  typeText();
+  startConfetti();
+}
+
+// Typing
+const text = "I Love You So Much ❤️";
+let i = 0;
+function typeText() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeText, 80);
+  }
+}
+
+// NO button
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * window.innerWidth - 100;
+  const y = Math.random() * window.innerHeight - 50;
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+// Confetti
+function startConfetti() {
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let pieces = [];
+  for (let i = 0; i < 100; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 5 + 2,
+      speed: Math.random() * 3 + 1
+    });
+  }
+
+  function update() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.y += p.speed;
+      if (p.y > canvas.height) p.y = 0;
+      ctx.fillRect(p.x, p.y, p.size, p.size);
+    });
+    requestAnimationFrame(update);
+  }
+  update();
+}
+</script>
+
+</body>
+</html>
